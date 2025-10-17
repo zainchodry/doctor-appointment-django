@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+/* ---- My Patients Page Styling ---- */
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+}
+
+.container {
+    max-width: 900px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    margin: 50px auto;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(8px);
+}
+
+h2 {
+    text-align: center;
+    color: #4a4a4a;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+}
+
+/* Table Styling */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.table th {
+    background: #6c63ff;
+    color: #fff;
+    padding: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    font-size: 15px;
+}
+
+.table tr:hover {
+    background-color: #f5f5ff;
+    transition: 0.3s ease;
+}
+
+/* Status badges */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+}
+.status-confirmed {
+    background-color: #28a745;
+}
+.status-pending {
+    background-color: #ffc107;
+    color: #333;
+}
+.status-cancelled {
+    background-color: #dc3545;
+}
+
+/* Empty message */
+.table td[colspan="4"] {
+    text-align: center;
+    font-style: italic;
+    color: #777;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+        margin: 20px;
+    }
+    h2 {
+        font-size: 22px;
+    }
+    .table th, .table td {
+        font-size: 13px;
+        padding: 8px;
+    }
+}
+</style>
+
+<div class="container">
+    <h2>My Patients</h2>
+    <table class="table table-striped">
+        <tr>
+            <th>Patient</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+        </tr>
+        {% for appointment in appointments %}
+        <tr>
+            <td>{{ appointment.patient.username }}</td>
+            <td>{{ appointment.date }}</td>
+            <td>{{ appointment.time }}</td>
+            <td>
+                {% if appointment.status == 'confirmed' %}
+                    <span class="status-badge status-confirmed">Confirmed</span>
+                {% elif appointment.status == 'pending' %}
+                    <span class="status-badge status-pending">Pending</span>
+                {% elif appointment.status == 'cancelled' %}
+                    <span class="status-badge status-cancelled">Cancelled</span>
+                {% else %}
+                    {{ appointment.status }}
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No appointments yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+/* --- Doctor Detail Page Styling --- */
+body {
+    background: linear-gradient(to right, #74ebd5, #ACB6E5);
+    font-family: 'Poppins', sans-serif;
+}
+
+.doctor-detail-container {
+    max-width: 800px;
+    background: #fff;
+    margin: 50px auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    padding: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 30px;
+    transition: transform 0.3s ease;
+}
+.doctor-detail-container:hover {
+    transform: translateY(-5px);
+}
+
+.doctor-image {
+    flex: 1 1 250px;
+    text-align: center;
+}
+.doctor-image img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #6c63ff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+.doctor-image img:hover {
+    transform: scale(1.05);
+}
+
+.doctor-info {
+    flex: 2 1 400px;
+}
+.doctor-info h2 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #333;
+}
+.doctor-info p {
+    margin-bottom: 0.6rem;
+    color: #555;
+    font-size: 1rem;
+}
+.doctor-info strong {
+    color: #333;
+}
+
+.btn-success {
+    border-radius: 10px;
+    padding: 10px 25px;
+    background: #28a745;
+    border: none;
+    transition: all 0.3s ease;
+}
+.btn-success:hover {
+    background: #218838;
+}
+
+.bio {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    border-left: 4px solid #6c63ff;
+}
+
+@media (max-width: 768px) {
+    .doctor-detail-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1rem;
+    }
+    .doctor-info {
+        text-align: center;
+    }
+}
+</style>
+
+<div class="doctor-detail-container">
+    <div class="doctor-image">
+        {% if doctor.image %}
+            <img src="{{ doctor.image.url }}" alt="Dr. {{ doctor.user.username }}">
+        {% else %}
+            <img src="https://via.placeholder.com/220?text=No+Image" alt="No Image">
+        {% endif %}
+    </div>
+
+    <div class="doctor-info">
+        <h2>Dr. {{ doctor.user.username }}</h2>
+        <p><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+        <p><strong>Experience:</strong> {{ doctor.experience }} years</p>
+        <p><strong>Consultation Fee:</strong> Rs. {{ doctor.fee }}</p>
+        <p><strong>Available Days:</strong> {{ doctor.available_days }}</p>
+        <p><strong>Time:</strong> {{ doctor.start_time }} - {{ doctor.end_time }}</p>
+        <div class="bio">
+            {{ doctor.bio }}
+        </div>
+
+        {% if user.is_authenticated and user.role == 'patient' %}
+        <a href="{% url 'book_appointment' doctor.id %}" class="btn btn-success mt-3">Book Appointment</a>
+    {% endif %}
+    
+    </div>
+</div>
+
+{% endblock %}

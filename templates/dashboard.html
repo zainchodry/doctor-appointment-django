@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+/* --- Dashboard Page Styling --- */
+body {
+    background: linear-gradient(to right, #74ebd5, #ACB6E5);
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+}
+
+/* Container Card */
+.container {
+    max-width: 800px;
+    margin-top: 80px !important;
+}
+
+.card {
+    border: none;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Header */
+h2 {
+    font-weight: 700;
+    color: #333;
+}
+
+.text-muted strong {
+    color: #6c63ff;
+}
+
+/* Buttons */
+.btn {
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+/* Hover effects */
+.btn-outline-primary:hover {
+    background-color: #6c63ff;
+    color: white;
+    border-color: #6c63ff;
+}
+.btn-outline-secondary:hover {
+    background-color: #999;
+    color: white;
+    border-color: #999;
+}
+.btn-outline-success:hover {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+.btn-outline-info:hover {
+    background-color: #17a2b8;
+    color: white;
+    border-color: #17a2b8;
+}
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #c82333;
+    color: #fff;
+}
+
+/* Section Titles */
+h4 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+/* Divider Line */
+hr {
+    border: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #6c63ff, transparent);
+    margin: 20px 0;
+}
+
+/* Alerts */
+.alert-warning {
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .card {
+        padding: 1.5rem;
+    }
+    .btn {
+        font-size: 14px;
+        padding: 12px;
+    }
+    h2 {
+        font-size: 22px;
+    }
+}
+</style>
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-4">
+        <div class="text-center">
+            <h2 class="mb-3">Welcome, {{ user.username }}!</h2>
+            <p class="text-muted">Role: <strong>{{ user.role|title }}</strong></p>
+        </div>
+
+        <hr>
+
+        {% if user.role == 'admin' %}
+        <!-- Admin Dashboard -->
+        <h4 class="text-primary mb-3">🛠️ Admin Dashboard</h4>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <a href="{% url 'doctor_list' %}" class="btn btn-outline-primary w-100">
+                    🧑‍⚕️ View All Doctors
+                </a>
+            </div>
+            <div class="col-md-6 mb-3">
+                <a href="{% url 'doctor_appointments' %}" class="btn btn-outline-success w-100">
+                    📅 All Doctor Appointments
+                </a>
+            </div>
+            <div class="col-md-6 mb-3">
+                <a href="{% url 'patient_appointments' %}" class="btn btn-outline-info w-100">
+                    🧍‍♂️ All Patient Appointments
+                </a>
+            </div>
+            <div class="col-md-6 mb-3">
+                <a href="{% url 'logout' %}" class="btn btn-danger w-100">
+                    🚪 Logout
+                </a>
+            </div>
+        </div>
+
+        {% elif user.role == 'doctor' %}
+        <!-- Doctor Dashboard -->
+        <h4 class="text-primary mb-3">👨‍⚕️ Doctor Dashboard</h4>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <a href="{% url 'doctor_appointments' %}" class="btn btn-outline-primary w-100">
+                    📅 View My Appointments
+                </a>
+            </div>
+            <div class="col-md-6 mb-3">
+                <a href="{% url 'doctor_dashboard' %}" class="btn btn-outline-info w-100">
+                    👁️‍🗨️ My Profile
+                </a>
+            </div>
+            <div class="col-md-6 mb-3">
+                <a href="{% url 'doctor_list' %}" class="btn btn-outline-secondary w-100">
+                    🧑‍⚕️ View Other Doctors
+                </a>
+            </div>
+            <div class="col-md-6 mb-3">
+                <a href="{% url 'logout' %}" class="btn btn-danger w-100">
+                    🚪 Logout
+                </a>
+            </div>
+        </div>
+
+        {% elif user.role == 'patient' %}
+        <!-- Patient Dashboard -->
+        <h4 class="text-success mb-3">🩺 Patient Dashboard</h4>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <a href="{% url 'doctor_list' %}" class="btn btn-outline-success w-100">
+                    🔍 Find a Doctor
+                </a>
+            </div>
+            <div class="col-md-6 mb-3">
+                <a href="{% url 'patient_appointments' %}" class="btn btn-outline-primary w-100">
+                    📅 My Appointments
+                </a>
+            </div>
+            <div class="col-md-6 mb-3">
+                <a href="{% url 'book_appointment' doctor_id=1 %}" class="btn btn-outline-info w-100">
+                    🩺 Book New Appointment
+                </a>
+            </div>
+            <div class="col-md-6 mb-3">
+                <a href="{% url 'logout' %}" class="btn btn-danger w-100">
+                    🚪 Logout
+                </a>
+            </div>
+        </div>
+
+        {% else %}
+        <!-- Default fallback if no role -->
+        <div class="alert alert-warning text-center">
+            ⚠️ Your account role is not recognized. Please contact the administrator.
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

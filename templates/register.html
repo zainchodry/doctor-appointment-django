@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+/* --- Registration Page Styling --- */
+body {
+    background: linear-gradient(to right, #74ebd5, #ACB6E5);
+    font-family: 'Poppins', sans-serif;
+}
+
+.register-container {
+    max-width: 450px;
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    margin: 40px auto;
+    transition: transform 0.3s ease;
+}
+.register-container:hover {
+    transform: translateY(-5px);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: #555;
+}
+
+.form-control {
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    transition: all 0.3s ease;
+}
+.form-control:focus {
+    border-color: #6c63ff;
+    box-shadow: 0 0 5px rgba(108,99,255,0.4);
+}
+
+small {
+    color: red;
+}
+
+button.btn-primary {
+    width: 100%;
+    border-radius: 10px;
+    background: #6c63ff;
+    border: none;
+    padding: 10px;
+    transition: all 0.3s ease;
+}
+button.btn-primary:hover {
+    background: #5a52e0;
+}
+
+.buutons {
+    text-align: center;
+    margin-top: 1rem;
+}
+.buutons p {
+    margin: 0;
+    color: #555;
+}
+.buutons a {
+    margin-left: 5px;
+    border-radius: 8px;
+}
+</style>
+
+<div class="register-container">
+    <h2>Register</h2>
+    <form method="POST" novalidate>
+        {% csrf_token %}
+        {% for fm in form %}
+            <div class="form-group mb-3">
+                {{ fm.label_tag }}
+                {{ fm }}
+                <small>{{ fm.errors|striptags }}</small>
+            </div>
+        {% endfor %}
+        <button class="btn btn-primary">Register</button>
+        <div class="buutons">
+            <p>Already have an account?
+                <a href="{% url 'login' %}" class="btn btn-outline-info btn-sm">Login</a>
+            </p>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

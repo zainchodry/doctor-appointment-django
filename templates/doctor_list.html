@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+/* --- Available Doctors Page Styling --- */
+body {
+    background: linear-gradient(to right, #74ebd5, #ACB6E5);
+    font-family: 'Poppins', sans-serif;
+}
+
+h2 {
+    text-align: center;
+    margin: 40px 0 30px 0;
+    font-weight: 600;
+    color: #333;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #fff;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.card-img-top {
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 3px solid #6c63ff;
+}
+
+.card-body {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+}
+
+.btn-primary {
+    border-radius: 10px;
+    background: #6c63ff;
+    border: none;
+    padding: 8px 20px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: #5a52e0;
+}
+
+.container {
+    margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+    .card-img-top {
+        height: 200px;
+    }
+    .card-body {
+        padding: 1rem;
+    }
+}
+</style>
+
+<div class="container">
+    <h2>Available Doctors</h2>
+    <div class="row">
+        {% for doc in doctors %}
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card">
+                    {% if doc.image %}
+                        <img src="{{ doc.image.url }}" class="card-img-top" alt="{{ doc.user.username }}">
+                    {% else %}
+                        <img src="https://via.placeholder.com/300x250?text=No+Image" class="card-img-top" alt="No Image">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">Dr. {{ doc.user.username }}</h5>
+                        <p><strong>Specialization:</strong> {{ doc.specialization }}</p>
+                        <p><strong>Experience:</strong> {{ doc.experience }} years</p>
+                        <a href="{% url 'doctor_detail' doc.id %}" class="btn btn-primary">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-center">No doctors available right now.</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
